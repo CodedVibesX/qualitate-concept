@@ -1,0 +1,52 @@
+.demo{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
+ gap:22px;margin-block:44px 70px
+}
+.demo-card{
+ min-width:0;display:flex;flex-direction:column;align-items:stretch;
+ border-block:1px solid var(--line);padding:12px 0 18px
+}
+.demo-top{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.demo-top b::before{content:"";display:inline-block;width:9px;height:9px;background:var(--green);border-radius:50%;margin-right:8px}
+.demo-control{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid #87998e;
+ border-radius:24px;font-weight:600;min-width:94px;min-height:44px;padding:5px 14px
+}
+.demo-control::before{content:"";border-block:6px solid transparent;border-left:9px solid}
+.demo-card[data-playing=true] .demo-control::before{height:12px;width:4px;border:0;border-inline:3px solid}
+.demo-card[data-motion=off] .demo-control::before{content:"";display:none}
+.demo-card h3{font:30px/1.12 var(--serif);letter-spacing:-.045em;margin:14px 0 8px}
+.demo-caption{font-size:15px;line-height:1.45;margin-bottom:18px}
+.demo-stage{
+ background:var(--sage);padding:18px 16px;min-height:350px;border-radius:9px;
+ font-size:15px;line-height:1.38;display:grid;gap:18px;align-content:start;flex:auto;cursor:pointer
+}
+.demo-block,.demo-chart{min-width:0}
+.demo-block b,.demo-period{display:block}
+.demo-period,.demo-note,.demo-by{color:var(--dim);font-size:13px}
+.demo-note{margin-top:13px}
+.demo-chart{margin-block:10px}
+.demo-conclusion,.demo-delta,.demo-by q{display:block;font:20px/1.22 var(--serif);letter-spacing:-.02em;color:var(--ink);margin-top:10px}
+.demo-card[data-motion=off] .demo-stage{cursor:auto}
+.demo-card[data-motion=off] *{animation:none!important;transition:none!important}
+@media(min-width:800px){
+ .demo-card:only-child{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 6%;
+  grid-template-rows:auto auto auto 1fr;align-items:start;padding-block:26px
+ }
+ .demo-card:only-child .demo-stage{grid-column:2;grid-row:1/5}
+ .demo-card:only-child h3{font-size:clamp(35px,3.5vw,55px)}
+}
+@media(max-width:400px){
+ .demo-stage{padding:14px 10px}
+}
+
+.demo-card[data-playing=false] .chartTrack i{animation:none}
+.demo-card[data-demo=monitor] .demo-stage{min-height:430px}
+.demo-chart .chartTrend{--plot:100px}
+.demo-chart .chartDay{white-space:nowrap}
+.demo-chart .chartTrend .chartRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.demo-chart .chartRow{pointer-events:none}
+.demo-chart .chartSelected,.demo-chart .chartNow{background:#f5f8f1}
+.demo-stage .chartBox:not(.chartTrend) .chartRow{grid-template-columns:1fr auto}
+.demo-stage .chartBox:not(.chartTrend) .chartTrack{grid-column:1/-1;grid-row:2}
